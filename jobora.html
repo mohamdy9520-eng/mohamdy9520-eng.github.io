@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Jobora – AI job search assistant by Skillro</title>
+<meta name="description" content="Jobora helps you track job applications and interviews, build and analyze your CV, write cover letters and practice interviews with AI. By Skillro.">
+<style>
+  :root {
+    --ink: #1c2b4d;
+    --muted: #566180;
+    --bg: #fcf8f3;
+    --teal: #1c2b4d;
+    --coral: #f7931e;
+    --jobora: #4F5FEA;
+    --line: #eadfd0;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", Tahoma, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.65;
+  }
+  .topbar {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.75rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+  .brand img { width: 44px; height: 44px; border-radius: 12px; }
+  .lang-toggle { display: flex; gap: 4px; background: #f3ebdf; border-radius: 999px; padding: 4px; }
+  .lang-toggle button {
+    border: none; background: transparent; padding: 6px 14px; border-radius: 999px;
+    cursor: pointer; font-weight: 600; font-size: 13px; color: var(--muted); font-family: inherit;
+  }
+  .lang-toggle button.active { background: var(--teal); color: #fff; }
+  .lang-toggle button:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+  .hero { text-align: center; }
+  .hero img { width: 132px; height: 132px; border-radius: 28px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; margin: 1.25rem 0 0.75rem; letter-spacing: -0.02em; }
+  h2 { font-size: 1.25rem; margin: 3rem 0 1rem; }
+  p { margin: 0 0 1rem; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 52ch; margin-inline: auto; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; padding: 0; margin: 0; list-style: none; }
+  .features li {
+    background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--jobora);
+    border-radius: 14px; padding: 1.1rem 1.2rem; margin: 0;
+  }
+  .features strong { display: block; margin-bottom: 0.25rem; }
+  .features span { color: var(--muted); font-size: 0.95rem; }
+  .stores { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; }
+  .btn {
+    display: inline-block; background: var(--teal); color: #fff; text-decoration: none;
+    font-weight: 600; padding: 0.7rem 1.2rem; border-radius: 10px;
+  }
+  .btn:hover { background: #121c36; }
+  .btn.soon { background: #e9e1d4; color: var(--muted); cursor: default; pointer-events: none; }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+  a { color: var(--teal); }
+  .note { color: var(--muted); font-size: 0.95rem; text-align: center; }
+  .legal { border-top: 1px solid var(--line); }
+  .legal-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .legal-row a { font-weight: 600; }
+  .lang-block { display: none; }
+  .lang-block.visible { display: block; }
+  footer { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 3rem; font-size: 0.95rem; color: var(--muted); text-align: center; }
+  footer a { margin-inline: 0.5rem; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="brand" href="index.html"><img src="skillro-logo.png" alt="" width="44" height="44"><span>Skillro</span></a>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-ar" onclick="setLang('ar')">العربية</button>
+  </div>
+</div>
+
+<main>
+
+  <!-- ENGLISH -->
+  <section id="en" class="lang-block visible" dir="ltr">
+    <div class="hero">
+      <img src="Jobora.png" alt="Jobora logo" width="132" height="132">
+      <h1>Jobora</h1>
+      <p class="lead">Your personal job search assistant. Keep every application and interview in one place, and use AI to build your CV, write cover letters and practice for interviews.</p>
+      <div class="stores">
+        <span class="btn soon">Microsoft Store: coming soon</span>
+        <span class="btn soon">Google Play: coming soon</span>
+      </div>
+    </div>
+
+    <h2>What you can do</h2>
+    <ul class="features">
+      <li><strong>Track applications</strong><span>Follow every job from "applied" to "offer", with status, notes and dates.</span></li>
+      <li><strong>Manage interviews</strong><span>Schedule interviews, keep details in one place and see what is coming up.</span></li>
+      <li><strong>CV builder and analysis</strong><span>Build a CV in the app or upload yours and get AI feedback.</span></li>
+      <li><strong>AI cover letters</strong><span>Generate a cover letter tailored to a job description.</span></li>
+      <li><strong>Interview practice</strong><span>Practice with an AI interviewer and get feedback on your answers.</span></li>
+      <li><strong>Statistics</strong><span>See how your job search is going at a glance.</span></li>
+    </ul>
+    <p class="note" style="margin-top:1.25rem">Available in English and Arabic. Free to use, with an optional Pro subscription on Android. AI features have daily limits, and AI output should be reviewed before you use it.</p>
+
+    <h2>Privacy &amp; Terms</h2>
+    <div class="legal">
+      <div class="legal-row"><strong>Jobora</strong>
+        <a href="jobora-legal/privacy.html?lang=en">Privacy Policy</a>
+        <a href="jobora-legal/terms.html?lang=en">Terms of Service</a></div>
+    </div>
+    <p class="note" style="margin-top:1rem">Questions or data requests: <a href="mailto:skillro.support@gmail.com">skillro.support@gmail.com</a></p>
+  </section>
+
+  <!-- ARABIC -->
+  <section id="ar" class="lang-block" dir="rtl">
+    <div class="hero">
+      <img src="Jobora.png" alt="شعار Jobora" width="132" height="132">
+      <h1>Jobora</h1>
+      <p class="lead">مساعدك الشخصي في البحث عن عمل. اجمع كل طلباتك ومقابلاتك في مكان واحد، واستخدم الذكاء الاصطناعي لبناء سيرتك الذاتية وكتابة خطابات التقديم والتدرّب على المقابلات.</p>
+      <div class="stores">
+        <span class="btn soon">Microsoft Store: قريبًا</span>
+        <span class="btn soon">Google Play: قريبًا</span>
+      </div>
+    </div>
+
+    <h2>ماذا يمكنك أن تفعل</h2>
+    <ul class="features">
+      <li><strong>تتبّع الطلبات</strong><span>تابع كل وظيفة من التقديم حتى العرض، مع الحالة والملاحظات والتواريخ.</span></li>
+      <li><strong>إدارة المقابلات</strong><span>حدّد مواعيد المقابلات واحتفظ بتفاصيلها في مكان واحد وشاهد القادم منها.</span></li>
+      <li><strong>إنشاء السيرة الذاتية وتحليلها</strong><span>أنشئ سيرتك داخل التطبيق أو ارفع سيرتك واحصل على ملاحظات بالذكاء الاصطناعي.</span></li>
+      <li><strong>خطابات تقديم بالذكاء الاصطناعي</strong><span>أنشئ خطاب تقديم مناسبًا لوصف الوظيفة.</span></li>
+      <li><strong>التدرّب على المقابلات</strong><span>تدرّب مع محاور بالذكاء الاصطناعي واحصل على ملاحظات حول إجاباتك.</span></li>
+      <li><strong>الإحصائيات</strong><span>اعرف مستوى تقدّم بحثك عن عمل بنظرة واحدة.</span></li>
+    </ul>
+    <p class="note" style="margin-top:1.25rem">متاح بالعربية والإنجليزية. مجاني الاستخدام، مع اشتراك Pro اختياري على Android. لميزات الذكاء الاصطناعي حدود يومية، ويجب مراجعة مخرجاتها قبل استخدامها.</p>
+
+    <h2>الخصوصية والشروط</h2>
+    <div class="legal">
+      <div class="legal-row"><strong>Jobora</strong>
+        <a href="jobora-legal/privacy.html?lang=ar">سياسة الخصوصية</a>
+        <a href="jobora-legal/terms.html?lang=ar">الشروط والأحكام</a></div>
+    </div>
+    <p class="note" style="margin-top:1rem">للأسئلة وطلبات البيانات: <a href="mailto:skillro.support@gmail.com">skillro.support@gmail.com</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <nav><a href="index.html">Skillro</a><a href="monevro.html">Monevro</a></nav>
+  <p>© 2026 Skillro. All rights reserved.</p>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.getElementById('en').classList.toggle('visible', lang === 'en');
+    document.getElementById('ar').classList.toggle('visible', lang === 'ar');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+    document.documentElement.lang = lang;
+  }
+  var requested = new URLSearchParams(window.location.search).get('lang');
+  if (requested === 'ar' || requested === 'en') setLang(requested);
+</script>
+
+</body>
+</html>
